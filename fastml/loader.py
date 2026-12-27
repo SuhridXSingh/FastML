@@ -1,3 +1,4 @@
+import io
 from pathlib import Path
 import pandas as pd
 import requests
@@ -27,6 +28,18 @@ def _load_from_sql(uri: str, table: str | None = None, query: str | None = None)
         return pd.read_sql_table(table, conn)
 
 
+def _normalize_json_payload(data: object) -> pd.DataFrame:
+    """Normalize JSON arrays or enveloped REST payloads (e.g. {'data': [...]}) into a DataFrame."""
+    if isinstance(data, dict):
+        for key in ("data", "results", "items", "records", "rows", "entries", "values"):
+            if isinstance(data.get(key), list):
+                return pd.json_normalize(data[key])
+        list_values = [v for v in data.values() if isinstance(v, list)]
+        if len(list_values) == 1:
+            return pd.json_normalize(list_values[0])
+    return pd.json_normalize(data)
+
+
 def _load_from_url(url: str) -> pd.DataFrame:
     """Load CSV or JSON data from an HTTP/HTTPS URL or REST API."""
     response = requests.get(url, timeout=30)
@@ -34,9 +47,8 @@ def _load_from_url(url: str) -> pd.DataFrame:
 
     content_type = response.headers.get("Content-Type", "").lower()
     if "json" in content_type or url.lower().endswith(".json"):
-        data = response.json()
-        return pd.json_normalize(data)
-    return pd.read_csv(url)
+        return _normalize_json_payload(response.json())
+    return pd.read_csv(io.StringIO(response.text))
 
 
 def _load_from_file(path: Path, table: str | None = None, query: str | None = None) -> pd.DataFrame:

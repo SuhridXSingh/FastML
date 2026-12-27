@@ -121,7 +121,10 @@ def train(
     if result.tuned and result.best_params:
         params_str = ", ".join(f"{k}={v}" for k, v in result.best_params.items())
         summary.add_row("Auto-Tuned Params", params_str)
-    summary.add_row("Numeric / Categorical", f"{len(prep_summary.numeric_cols)} / {len(prep_summary.categorical_cols)}")
+    summary.add_row(
+        "Numeric / Categorical / Datetime",
+        f"{len(prep_summary.numeric_cols)} / {len(prep_summary.categorical_cols)} / {len(prep_summary.datetime_cols)}",
+    )
     if prep_summary.dropped_cols:
         summary.add_row("Dropped Columns", ", ".join(prep_summary.dropped_cols))
     if prep_summary.dropped_target_rows:
