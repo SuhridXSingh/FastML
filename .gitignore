@@ -11,6 +11,7 @@ __pycache__/
 .eggs/
 build/
 dist/
+token.txt
 
 # FastML generated outputs & local experiment logs
 artifacts/

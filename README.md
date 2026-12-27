@@ -22,16 +22,8 @@ FastML automates the kickoff phase of tabular ML projects—loading data from fi
 
 ## Installation
 
-### From GitHub
 ```bash
-pip install git+https://github.com/<your-username>/<your-repo>.git
-```
-
-### Local Development
-```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd FastML
-pip install -e .
+pip install fastml-cli
 ```
 
 ### Optional Data Connectors
@@ -41,6 +33,11 @@ pip install "fastml-cli[mysql]"
 pip install "fastml-cli[excel]"
 pip install "fastml-cli[parquet]"
 pip install "fastml-cli[all]"
+```
+
+### Local Development
+```bash
+pip install -e .
 ```
 
 ---
