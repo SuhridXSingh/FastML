@@ -8,6 +8,22 @@ version = "0.1.0"
 description = "Automated end-to-end tabular ML training and inference from the command line."
 readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["machine-learning", "automl", "tabular", "cli", "scikit-learn"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "typer",
     "rich",
@@ -24,13 +40,13 @@ dependencies = [
 [project.scripts]
 fastml = "fastml.cli:app"
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["fastml*"]
-
 [project.optional-dependencies]
 postgres = ["psycopg2-binary"]
 mysql = ["pymysql"]
 excel = ["openpyxl"]
 parquet = ["pyarrow"]
 all = ["psycopg2-binary", "pymysql", "openpyxl", "pyarrow"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fastml*"]
