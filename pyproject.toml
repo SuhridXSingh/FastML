@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastml-cli"
+version = "0.1.0"
+description = "Automated end-to-end tabular ML training and inference from the command line."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "typer",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "joblib",
+    "matplotlib",
+    "seaborn",
+    "requests",
+    "sqlalchemy",
+]
+
+[project.scripts]
+fastml = "fastml.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fastml*"]
+
+[project.optional-dependencies]
+postgres = ["psycopg2-binary"]
+mysql = ["pymysql"]
+excel = ["openpyxl"]
+parquet = ["pyarrow"]
+all = ["psycopg2-binary", "pymysql", "openpyxl", "pyarrow"]

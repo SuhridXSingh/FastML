@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & packaging artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# FastML generated outputs & local experiment logs
+artifacts/
+fastml_runs.db
+*.joblib
+*.pkl
+predictions.csv
+
+# Local test datasets
+iris.csv
+
+# Testing & IDE / OS files
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
